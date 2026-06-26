@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:latest
+    container_name: postgres-for-project-kafka-and-choreography
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
+      POSTGRES_DB: ${POSTGRES_DB:-db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+  kafka:
+    image: apache/kafka:latest
+    container_name: kafka-for-project-kakfa-and-choreography
+    ports:
+      - "9092:9092"
+volumes:
+  postgres_data:
